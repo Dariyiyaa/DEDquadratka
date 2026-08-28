@@ -5,7 +5,12 @@
 #include "solve.cpp"
 #include "AllTests.cpp"
 
-// #define TEST
+#define TEST
+
+//TODO дефайны, обработка NAN INF, переключение режимов
+
+
+
 
 int main()
 {

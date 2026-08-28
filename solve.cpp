@@ -51,9 +51,9 @@ static Roots SolveLine(const double b, const double c, double* const x1_ptr, dou
     /* b != 0*/
     *x1_ptr = -c / b;
     *x2_ptr = NAN;
+    
     return ONE;
 }
-
 
 
 Roots SolveSquare(const double a, const double b, const double c, double* const x1_ptr, double* const x2_ptr)
@@ -66,10 +66,12 @@ Roots SolveSquare(const double a, const double b, const double c, double* const 
 
     double d = 0;
     d = b*b - 4*a*c;
+    
     if (double_equal(d, 0))
     {
         *x1_ptr = -b / (2*a);
         *x2_ptr = NAN;
+
         return ONE;
     }
     else if (d > 0)

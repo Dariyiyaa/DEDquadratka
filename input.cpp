@@ -52,7 +52,6 @@ void input(double* const a, double* const b, double* const c)
     {
 	    ReadLine(coeffic_arr[i]);
     }
-
-
+    
     return;
 }
