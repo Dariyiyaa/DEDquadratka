@@ -1,16 +1,9 @@
 #include <stdio.h>
 
-#include "output.cpp"
-#include "input.cpp"
-#include "solve.cpp"
+// #define TEST
+
+#include "execution.cpp"
 #include "AllTests.cpp"
-
-#define TEST
-
-//TODO дефайны, обработка NAN INF, переключение режимов
-
-
-
 
 int main()
 {
@@ -21,11 +14,18 @@ int main()
     #else
 
     double a = 0, b = 0, c = 0; 
-    input(&a, &b, &c);
-    
     double x1 = 0, x2 = 0;
-    Roots root = SolveSquare(a, b, c, &x1, &x2);
-
-    output(root, x1, x2);
+    Roots root = {};
+    // fclose(stdout);
+    // int ret_val = Execution(&a, &b, &c, &root, &x1, &x2); 
+    Execution(&a, &b, &c, &root, &x1, &x2); 
+    // while (ret_val < 0)
+    // {
+    //     printf("Try again\n");
+    //     ret_val = Execution(&a, &b, &c, &root, &x1, &x2);
+    // }
+    
     #endif
+
+    return 0;
 }

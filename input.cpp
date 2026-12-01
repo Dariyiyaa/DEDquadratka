@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <math.h>
+#include <windows.h>
+
+#define NORMAL_USER
 
 struct Coefficient
 {
@@ -7,9 +11,9 @@ struct Coefficient
 };
 
 
-void input(double* a, double* b, double* c);
+int Input(double* a, double* b, double* c);
 void EraseLine();
-void ReadLine(struct Coefficient cof);
+int ReadLine(struct Coefficient cof);
 
 void EraseLine()
 {   
@@ -18,28 +22,52 @@ void EraseLine()
 }
 
 
-void ReadLine(const struct Coefficient cof)
+int ReadLine(const struct Coefficient cof)
 {
-    printf("Enter coefficient %c: \n", cof.s);
+    // HANDLE  hConsole;
+    // int k = rand()%16;
 
-    while (scanf("%lg", cof.p) <= 1)
+    // hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    // SetConsoleTextAttribute(hConsole, k);
+    int number_of_trys = 0;
+
+    int ret_val = printf("Enter coefficient %c: \n", cof.s);
+    number_of_trys++;
+
+    if (ret_val < 0)
     {
-        if (getchar() != '\n')
-        {
-            EraseLine();
-            printf("Enter coefficient %c: \n", cof.s);
-        }
-        else
-        {
-            break;
-        }
+        return ret_val;
     }
-    return;
+    
+        while (scanf("%lg", cof.p) <= 1 && number_of_trys < 5)
+        {
+            if (getchar() != '\n')
+            {
+                // k = rand()%16;
+                // hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+                // SetConsoleTextAttribute(hConsole, k);
+                EraseLine();
+                printf("Enter coefficient %c: \n", cof.s);
+                printf("%d\n", number_of_trys);
+                number_of_trys ++;
+            }
+            else
+            { 
+                if (!isfinite(*cof.p))
+                {
+                    printf("Enter coefficient %c: \n", cof.s);
+                }
+                else
+                    break;
+            }
+        }
+    if (number_of_trys == 5) return -1;
+    return 0;
 }
 
 
 
-void input(double* const a, double* const b, double* const c)
+int Input(double* const a, double* const b, double* const c)
 {
     struct Coefficient coeffic_arr[3] = 
     {
@@ -50,8 +78,9 @@ void input(double* const a, double* const b, double* const c)
 
     for (unsigned int i = 0; i < 3; i++)
     {
-	    ReadLine(coeffic_arr[i]);
+	   if (ReadLine(coeffic_arr[i]))
+       {return -1;}
     }
     
-    return;
+    return 0;
 }

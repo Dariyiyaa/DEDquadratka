@@ -3,19 +3,31 @@
 #ifndef OPEN
 #define OPEN
 
+
 enum Roots 
 {
     INFINITE, 
     ZERO, 
     ONE, 
-    TWO
+    TWO,
 };
 
-Roots SolveSquare(double a, double b, double c, double* x1_ptr, double* x2_ptr);
 
-int double_equal(double a, double b);
+int SolveSquare(double a, double b, double c, Roots* root, double* x1_ptr, double* x2_ptr);
+int DoubleEqual(double a, double b);
 
-int double_equal(const double a, const double b)
+static void Swap(double* const x1_ptr, double* const x2_ptr)
+{
+    if (*x1_ptr > *x2_ptr)
+        {
+            double x1_dubl = *x1_ptr;
+            *x1_ptr = *x2_ptr;
+            *x2_ptr = x1_dubl;
+        }
+}
+
+
+int DoubleEqual(const double a, const double b)
 {
     const double EPS = 1e-6;
     
@@ -30,67 +42,79 @@ int double_equal(const double a, const double b)
 }
 
 
-
-static Roots SolveTrivial(const double c)
+static int SolveTrivial(Roots* const root, const double c)
 {
-    if (double_equal(c, 0))
+    if (DoubleEqual(c, 0))
     {   
-        return INFINITE;
-    }
+        *root = INFINITE;
 
-    return ZERO;
+        return 0;
+    }
+    *root = ZERO;
+
+    return 0;
 }
 
 
-static Roots SolveLine(const double b, const double c, double* const x1_ptr, double* const x2_ptr)
+static int SolveLine(const double b, const double c, Roots* const root, double* const x1_ptr, double* const x2_ptr)
 {
-    if (double_equal(b, 0))
+    if (DoubleEqual(b, 0))
     {
-        return SolveTrivial(c);
+        return SolveTrivial(root, c);
     }
     /* b != 0*/
     *x1_ptr = -c / b;
     *x2_ptr = NAN;
-    
-    return ONE;
+    *root = ONE;
+
+    return 0;
 }
 
 
-Roots SolveSquare(const double a, const double b, const double c, double* const x1_ptr, double* const x2_ptr)
+int SolveSquare(const double a, const double b, const double c, Roots* const root, double* const x1_ptr, double* const x2_ptr)
 {
-    if (double_equal(a, 0))
+    if (DoubleEqual(a, 0))
     {
-        return SolveLine(b, c, x1_ptr, x2_ptr);
+        return SolveLine(b, c, root, x1_ptr, x2_ptr);
     }
     /* a != 0 */
 
     double d = 0;
     d = b*b - 4*a*c;
     
-    if (double_equal(d, 0))
+    if (DoubleEqual(d, 0))
     {
         *x1_ptr = -b / (2*a);
         *x2_ptr = NAN;
 
-        return ONE;
+        *root = ONE;
+        
+        return 0;
     }
     else if (d > 0)
     {
         *x1_ptr = (-b + sqrt(d)) / (2*a);
         *x2_ptr = (-b - sqrt(d)) / (2*a);
-        
-        if (*x1_ptr > *x2_ptr)
-        {
-            double x1_dubl = *x1_ptr;
-            *x1_ptr = *x2_ptr;
-            *x2_ptr = x1_dubl;
-        }
 
-        return TWO;
+    
+        // #define UNEXISTENT -1
+        // #define UNLIMITED -2
+        // #define CheckOneRoot(x) if (isnan(x)) return UNEXISTENT; else if (isinf(x)) return UNLIMITED;
+        // CheckOneRoot(*x1_ptr);
+        // CheckOneRoot(*x2_ptr);
+        
+
+        Swap(x1_ptr, x2_ptr);
+
+        *root = TWO;
+
+        return 0;
     }
     else /* d < 0 */
     {
-        return ZERO;
+        *root = ZERO;
+
+        return 0;
     }
 }
 #endif 
